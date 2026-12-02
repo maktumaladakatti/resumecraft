@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-aubergine: #21152A;
+  --color-coral: #FF705B;
+  --color-warm: #FFF8F2;
+  --color-paper: #FFFFFF;
+  --color-muted-ink: #62566A;
+  --color-divider: #D8CFD9;
+  --color-control: #89788D;
+  --color-error: #B42318;
+  --color-success: #176448;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-ui);
+}
+
+body {
+  background: var(--color-warm);
+  color: var(--color-aubergine);
+}
+
+/* Visible focus ring everywhere (design system requirement) */
+:focus-visible {
+  outline: 3px solid #FF705B;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* On aubergine surfaces a coral ring still contrasts; on coral surfaces use aubergine */
+.on-dark :focus-visible {
+  outline-color: #FFF8F2;
+}
